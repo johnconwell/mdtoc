@@ -1,0 +1,33 @@
+name: Publish
+
+# Publishes to the VS Code Marketplace with Trusted Publishing (OIDC), so no
+# PAT or repository secret is needed. The Marketplace policy must name this
+# repository and this workflow file: publish.yml.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check tag matches package.json version
+        if: github.ref_type == 'tag'
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+      - run: xvfb-run -a npm test
+      - run: npx --yes @vscode/vsce@4 publish --oidc

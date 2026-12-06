@@ -27,6 +27,17 @@ npm test          # run the tests in a VS Code instance via @vscode/test-electro
 
 Press F5 in VS Code to launch an Extension Development Host.
 
+## Publishing
+
+Releases go to the VS Code Marketplace from GitHub Actions with Trusted Publishing,
+so no access token is stored in the repository.
+
+1. Bump `version` in `package.json` and commit.
+2. Tag the commit with the same version and push the tag: `git tag v0.0.2 && git push origin v0.0.2`.
+
+The [Publish workflow](.github/workflows/publish.yml) runs the tests and publishes. It can
+also be started by hand from the Actions tab.
+
 ## License
 
 [MIT](LICENSE)
