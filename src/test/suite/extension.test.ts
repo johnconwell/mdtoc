@@ -15,7 +15,7 @@ suite('extension', () => {
   });
 
   test('is reachable from the command palette, context menu and a hotkey', () => {
-    const ext = vscode.extensions.getExtension('johnconwell.mdtoc');
+    const ext = vscode.extensions.getExtension('johnconwell.markdown-table-of-contents');
     assert.ok(ext, 'extension not found');
     const { menus, keybindings } = ext.packageJSON.contributes;
     const isOurs = (entry: { command: string }) => entry.command === 'mdtoc.insertToc';
