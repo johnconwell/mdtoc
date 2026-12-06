@@ -1,10 +1,11 @@
 {
   "name": "mdtoc",
   "displayName": "mdtoc",
-  "description": "Insert a table of contents into Markdown files.",
+  "description": "A VS Code extension that inserts a table of contents into Markdown files.",
   "version": "0.0.1",
   "publisher": "johnconwell",
   "license": "MIT",
+  "icon": "images/icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/johnconwell/mdtoc.git"
@@ -15,6 +16,12 @@
   "categories": [
     "Formatters",
     "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "toc",
+    "table of contents",
+    "headings"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [],
