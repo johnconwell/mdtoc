@@ -1,6 +1,6 @@
 {
   "name": "markdown-table-of-contents",
-  "displayName": "mdtoc",
+  "displayName": "mdtoc - Markdown Table of Contents",
   "description": "A VS Code extension that inserts a table of contents into Markdown files.",
   "version": "0.0.1",
   "publisher": "johnconwell",
