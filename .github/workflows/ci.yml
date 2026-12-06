@@ -27,7 +27,7 @@ jobs:
         run: npm test
       - name: Package
         if: runner.os == 'Linux'
-        run: npx --yes @vscode/vsce package --no-dependencies --skip-license -o mdtoc.vsix
+        run: npx --yes @vscode/vsce package --no-dependencies -o mdtoc.vsix
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Linux'
         with:

@@ -4,6 +4,7 @@
   "description": "Insert a table of contents into Markdown files.",
   "version": "0.0.1",
   "publisher": "johnconwell",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/johnconwell/mdtoc.git"
@@ -31,8 +32,23 @@
           "command": "mdtoc.insertToc",
           "when": "editorLangId == markdown"
         }
+      ],
+      "editor/context": [
+        {
+          "command": "mdtoc.insertToc",
+          "when": "editorLangId == markdown && !editorReadonly",
+          "group": "1_modification"
+        }
       ]
-    }
+    },
+    "keybindings": [
+      {
+        "command": "mdtoc.insertToc",
+        "key": "ctrl+shift+alt+t",
+        "mac": "cmd+shift+alt+t",
+        "when": "editorTextFocus && editorLangId == markdown && !editorReadonly"
+      }
+    ]
   },
   "scripts": {
     "vscode:prepublish": "npm run package",

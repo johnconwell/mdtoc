@@ -5,8 +5,16 @@ A VS Code extension that inserts a table of contents into Markdown files.
 ## Usage
 
 Open a Markdown file, place the cursor where the table of contents should go, and run
-**mdtoc: Insert table of contents** from the Command Palette. Headings inside fenced code
-blocks are skipped, and anchors follow GitHub's slug rules.
+**mdtoc: Insert table of contents** in any of these ways:
+
+- Press `Ctrl+Shift+Alt+T` (`Cmd+Shift+Alt+T` on macOS).
+- Open the Command Palette and search for "mdtoc".
+- Right-click in the editor and choose **Insert table of contents**.
+
+The table of contents is a nested list linking to every heading in the file. Headings
+inside fenced code blocks are skipped, and anchors follow GitHub's slug rules.
+
+To change the hotkey, open **Keyboard Shortcuts** and search for `mdtoc.insertToc`.
 
 ## Development
 
@@ -18,3 +26,7 @@ npm test          # run the tests in a VS Code instance via @vscode/test-electro
 ```
 
 Press F5 in VS Code to launch an Extension Development Host.
+
+## License
+
+[MIT](LICENSE)
